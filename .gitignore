@@ -1,0 +1,20 @@
+# 构建产物
+backend/target/
+frontend/node_modules/
+frontend/dist/
+*.class
+*.log
+
+# IDEA
+.idea/
+*.iml
+
+# 系统
+.DS_Store
+Thumbs.db
+
+# 本地配置(不入库)
+backend/src/main/resources/application-local.yml
+
+# WorkBuddy 工作区数据
+.workbuddy/
