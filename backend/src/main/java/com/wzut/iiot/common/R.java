@@ -1,10 +1,12 @@
 package com.wzut.iiot.common;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.Data;
 import java.io.Serializable;
 
 /** 统一接口返回格式 {code,message,data,timestamp}，绝不返回实体或异常堆栈 */
 @Data
+@JsonInclude(JsonInclude.Include.ALWAYS)   // data 为 null 时也保留字段，保证格式统一
 public class R<T> implements Serializable {
     private int code;
     private String message;
