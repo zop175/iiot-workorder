@@ -10,7 +10,7 @@ spring:
     driver-class-name: com.mysql.cj.jdbc.Driver
     url: jdbc:mysql://localhost:3306/iiot_workorder?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
     username: root
-    password: ${DB_PASSWORD:root}   # 直接改这里，或启动前设环境变量 DB_PASSWORD
+    password: ${DB_PASSWORD:123456}   # 本机 MySQL root 密码；也可用环境变量 DB_PASSWORD 覆盖
   jackson:
     date-format: yyyy-MM-dd HH:mm:ss
     time-zone: GMT+8

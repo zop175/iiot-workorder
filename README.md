@@ -1,6 +1,6 @@
 # 工业设备运维工单管理系统（IIoT Equipment Maintenance Work Order System）
 
-> 课程：工业互联网应用系统后端技术 ｜ 考试形式：课程设计（开放性考试）
+> 课程：工业互联网应用系统后端技术 ｜ 考试形式：课程设计（开放性考试）  
 > 技术栈：Vue 3 + Spring Boot 3.2.5 + Spring Security + JWT + MyBatis-Plus + MySQL
 
 ---
@@ -13,19 +13,19 @@
 
 **目标用户**：
 
-| 用户 | 诉求 |
-|---|---|
-| 车间操作工 | 提交报修、跟踪自己工单的处理进度 |
-| 维修主管 | 审批/驳回、派单指定处理人、标记完工、维护设备与车间台账 |
-| 超级管理员 | 管理用户、角色与接口级权限，配置谁能做什么 |
+| 用户    | 诉求                           |
+| ----- | ---------------------------- |
+| 车间操作工 | 提交报修、跟踪自己工单的处理进度             |
+| 维修主管  | 审批/驳回、派单指定处理人、标记完工、维护设备与车间台账 |
+| 超级管理员 | 管理用户、角色与接口级权限，配置谁能做什么        |
 
 ---
 
 ## 2. 信息表
 
-| 姓名 | 学号 | 负责模块 | 主要文件/目录 |
-|---|---|---|---|
-| 阮馨怡 | 24 计算机科学与技术（**学号请按实际填写**） | 全部后端 + 前端演示 + 数据库 + 文档 | `backend/src/main/java/com/wzut/iiot/`、`db/`、`frontend/src/`、`docs/` |
+| 姓名  | 学号                        | 负责模块                   | 主要文件/目录                                                              |
+| --- | ------------------------- | ---------------------- | -------------------------------------------------------------------- |
+| 阮馨怡 | 24219111302（24 计算机科学与技术） | 全部后端 + 前端演示 + 数据库 + 文档 | `backend/src/main/java/com/wzut/iiot/`、`db/`、`frontend/src/`、`docs/` |
 
 > 说明：本项目由单人完成，无小组分工；如为小组作业请按实际成员补充行。
 
@@ -51,22 +51,22 @@ com.wzut.iiot
 
 ## 3. 技术栈（含版本号）
 
-| 层次 | 框架 / 工具 | 版本 |
-|---|---|---|
-| JDK | OpenJDK (Zulu) | 17.0.21.1 |
-| 后端 | Spring Boot | 3.2.5 |
-| 安全 | Spring Security（含 `spring-security-crypto` BCrypt） | 6.2.x（随 Boot） |
-| ORM | MyBatis-Plus（`mybatis-plus-spring-boot3-starter`） | 3.5.7 |
-| 数据库 | MySQL（驱动 `mysql-connector-j` 8.x；兼容 MySQL 5.5+） | 8.0 推荐 |
-| JWT | jjwt (api / impl / jackson) | 0.12.5 |
-| 接口文档 | springdoc-openapi-starter-webmvc-ui（Swagger UI） | 2.5.0 |
-| 参数校验 | spring-boot-starter-validation (Jakarta Bean Validation) | 随 Boot |
-| AOP | spring-boot-starter-aop | 随 Boot |
-| 构建 | Maven | 3.9.9 |
-| 前端 | Vue 3 + vue-router 4 | 3.5.x / 4.x |
-| 前端构建 | Vite + @vitejs/plugin-vue | 5.4.x / 5.x |
-| 版本管理 | Git（GitHub / GitLab 仓库，对教师/助教开放） | — |
-| 缓存 Redis | 未使用（任务书为可选项）；Token 黑名单改用 `token_blacklist` 表持久化，效果等价且免装 Redis | — |
+| 层次       | 框架 / 工具                                                       | 版本            |
+| -------- | ------------------------------------------------------------- | ------------- |
+| JDK      | OpenJDK (Zulu)                                                | 17.0.21.1     |
+| 后端       | Spring Boot                                                   | 3.2.5         |
+| 安全       | Spring Security（含 `spring-security-crypto` BCrypt）            | 6.2.x（随 Boot） |
+| ORM      | MyBatis-Plus（`mybatis-plus-spring-boot3-starter`）             | 3.5.7         |
+| 数据库      | MySQL（驱动 `mysql-connector-j` 8.x；兼容 MySQL 5.5+）               | 8.0 推荐        |
+| JWT      | jjwt (api / impl / jackson)                                   | 0.12.5        |
+| 接口文档     | springdoc-openapi-starter-webmvc-ui（Swagger UI）               | 2.5.0         |
+| 参数校验     | spring-boot-starter-validation (Jakarta Bean Validation)      | 随 Boot        |
+| AOP      | spring-boot-starter-aop                                       | 随 Boot        |
+| 构建       | Maven                                                         | 3.9.9         |
+| 前端       | Vue 3 + vue-router 4                                          | 3.5.x / 4.x   |
+| 前端构建     | Vite + @vitejs/plugin-vue                                     | 5.4.x / 5.x   |
+| 版本管理     | Git（GitHub / GitLab 仓库，对教师/助教开放）                              | —             |
+| 缓存 Redis | 未使用（任务书为可选项）；Token 黑名单改用 `token_blacklist` 表持久化，效果等价且免装 Redis | —             |
 
 ---
 
@@ -148,16 +148,16 @@ sequenceDiagram
 
 **权限校验在代码中的实现位置（对应评分项）**
 
-| 环节 | 文件 |
-|---|---|
-| Token 生成/解析、jti、过期 | `security/JwtTokenProvider.java` |
-| 黑名单校验 + 实时联查权限 + 写入 SecurityContext | `security/JwtAuthenticationFilter.java` |
-| 401 / 403 统一 JSON | `security/RestAuthEntryPoint.java`、`RestAccessDeniedHandler.java` |
-| 自定义权限注解 | `annotation/RequirePermission.java` |
-| **AOP 后端强制校验（绕过前端直接调接口也返回 403）** | `aspect/PermissionAspect.java` |
-| 退出登录使凭证失效 | `service/impl/AuthServiceImpl.java#logout` + `entity/TokenBlacklist.java` |
-| 数据归属校验（防水平越权） | `service/impl/WorkOrderServiceImpl.java#assertOwner` |
-| 统一返回 / 全局异常（不返回堆栈） | `common/R.java`、`common/GlobalExceptionHandler.java` |
+| 环节                                  | 文件                                                                        |
+| ----------------------------------- | ------------------------------------------------------------------------- |
+| Token 生成/解析、jti、过期                  | `security/JwtTokenProvider.java`                                          |
+| 黑名单校验 + 实时联查权限 + 写入 SecurityContext | `security/JwtAuthenticationFilter.java`                                   |
+| 401 / 403 统一 JSON                   | `security/RestAuthEntryPoint.java`、`RestAccessDeniedHandler.java`         |
+| 自定义权限注解                             | `annotation/RequirePermission.java`                                       |
+| **AOP 后端强制校验（绕过前端直接调接口也返回 403）**    | `aspect/PermissionAspect.java`                                            |
+| 退出登录使凭证失效                           | `service/impl/AuthServiceImpl.java#logout` + `entity/TokenBlacklist.java` |
+| 数据归属校验（防水平越权）                       | `service/impl/WorkOrderServiceImpl.java#assertOwner`                      |
+| 统一返回 / 全局异常（不返回堆栈）                  | `common/R.java`、`common/GlobalExceptionHandler.java`                      |
 
 ---
 
@@ -169,44 +169,44 @@ sequenceDiagram
 
 ### 5.2 角色列表
 
-| 角色编码 | 角色名 | 说明 | 种子演示账号 |
-|---|---|---|---|
-| `SUPER_ADMIN` | 超级管理员 | 全部 28 项权限，用户/角色/权限管理 | `admin` |
-| `MAINTENANCE_MANAGER` | 维修主管 | 审批、驳回、派单、完工、设备/车间台账、查看全部工单 | `manager`（`tech01` 兼此角色） |
-| `OPERATOR` | 车间操作工 | **最低权限角色**，注册新用户默认分配；只读台账 + 自己工单增删改查 | `operator`、`tech01` |
+| 角色编码                  | 角色名   | 说明                                   | 种子演示账号                   |
+| --------------------- | ----- | ------------------------------------ | ------------------------ |
+| `SUPER_ADMIN`         | 超级管理员 | 全部 28 项权限，用户/角色/权限管理                 | `admin`                  |
+| `MAINTENANCE_MANAGER` | 维修主管  | 审批、驳回、派单、完工、设备/车间台账、查看全部工单           | `manager`（`tech01` 兼此角色） |
+| `OPERATOR`            | 车间操作工 | **最低权限角色**，注册新用户默认分配；只读台账 + 自己工单增删改查 | `operator`、`tech01`      |
 
 ### 5.3 「角色 × 权限」矩阵（✓ = 拥有）
 
-| 权限编码 | 对应接口/操作 | SUPER_ADMIN | MAINTENANCE_MANAGER | OPERATOR |
-|---|:---:|:---:|:---:|:---:|
-| `system:user:list` | GET /users, GET /users/{id} | ✓ | ✓ | |
-| `system:user:create` | POST /users | ✓ | | |
-| `system:user:update` | PUT /users/{id}（含禁用/启用） | ✓ | | |
-| `system:user:delete` | DELETE /users/{id} | ✓ | | |
-| `system:user:assign-role` | PUT /users/{id}/roles | ✓ | | |
-| `system:role:list` | GET /roles | ✓ | | |
-| `system:role:create` | POST /roles | ✓ | | |
-| `system:role:update` | PUT /roles/{id} | ✓ | | |
-| `system:role:delete` | DELETE /roles/{id} | ✓ | | |
-| `system:role:assign-perm` | PUT /roles/{id}/permissions | ✓ | | |
-| `system:perm:list` | GET /permissions | ✓ | | |
-| `device:list` | GET /devices | ✓ | ✓ | ✓ |
-| `device:create` | POST /devices | ✓ | ✓ | |
-| `device:update` | PUT /devices/{id} | ✓ | ✓ | |
-| `device:delete` | DELETE /devices/{id} | ✓ | ✓ | |
-| `workshop:list` | GET /workshops, /all, /{id} | ✓ | ✓ | ✓ |
-| `workshop:create` | POST /workshops | ✓ | ✓ | |
-| `workshop:update` | PUT /workshops/{id} | ✓ | ✓ | |
-| `workshop:delete` | DELETE /workshops/{id} | ✓ | ✓ | |
-| `workorder:list` | GET /work-orders, /{id}, /{id}/logs | ✓ | ✓ | ✓ |
-| `workorder:list-all` | GET /work-orders?scope=all（Service 内二次校验） | ✓ | ✓ | |
-| `workorder:create` | POST /work-orders（操作工提交） | ✓ | | ✓ |
-| `workorder:update` | PUT /work-orders/{id} | ✓ | | ✓ |
-| `workorder:delete` | DELETE /work-orders/{id} | ✓ | | ✓ |
-| `workorder:approve` | POST /work-orders/{id}/approve | ✓ | ✓ | |
-| `workorder:reject` | POST /work-orders/{id}/reject | ✓ | ✓ | |
-| `workorder:assign` | POST /work-orders/{id}/assign | ✓ | ✓ | |
-| `workorder:complete` | POST /work-orders/{id}/complete | ✓ | ✓ | |
+| 权限编码                      |                  对应接口/操作                  | SUPER_ADMIN | MAINTENANCE_MANAGER | OPERATOR |
+| ------------------------- | :---------------------------------------: | :---------: | :-----------------: | :------: |
+| `system:user:list`        |        GET /users, GET /users/{id}        |      ✓      |          ✓          |          |
+| `system:user:create`      |                POST /users                |      ✓      |                     |          |
+| `system:user:update`      |          PUT /users/{id}（含禁用/启用）          |      ✓      |                     |          |
+| `system:user:delete`      |             DELETE /users/{id}            |      ✓      |                     |          |
+| `system:user:assign-role` |           PUT /users/{id}/roles           |      ✓      |                     |          |
+| `system:role:list`        |                 GET /roles                |      ✓      |                     |          |
+| `system:role:create`      |                POST /roles                |      ✓      |                     |          |
+| `system:role:update`      |              PUT /roles/{id}              |      ✓      |                     |          |
+| `system:role:delete`      |             DELETE /roles/{id}            |      ✓      |                     |          |
+| `system:role:assign-perm` |        PUT /roles/{id}/permissions        |      ✓      |                     |          |
+| `system:perm:list`        |              GET /permissions             |      ✓      |                     |          |
+| `device:list`             |                GET /devices               |      ✓      |          ✓          |     ✓    |
+| `device:create`           |               POST /devices               |      ✓      |          ✓          |          |
+| `device:update`           |             PUT /devices/{id}             |      ✓      |          ✓          |          |
+| `device:delete`           |            DELETE /devices/{id}           |      ✓      |          ✓          |          |
+| `workshop:list`           |        GET /workshops, /all, /{id}        |      ✓      |          ✓          |     ✓    |
+| `workshop:create`         |              POST /workshops              |      ✓      |          ✓          |          |
+| `workshop:update`         |            PUT /workshops/{id}            |      ✓      |          ✓          |          |
+| `workshop:delete`         |           DELETE /workshops/{id}          |      ✓      |          ✓          |          |
+| `workorder:list`          |    GET /work-orders, /{id}, /{id}/logs    |      ✓      |          ✓          |     ✓    |
+| `workorder:list-all`      | GET /work-orders?scope=all（Service 内二次校验） |      ✓      |          ✓          |          |
+| `workorder:create`        |          POST /work-orders（操作工提交）         |      ✓      |                     |     ✓    |
+| `workorder:update`        |           PUT /work-orders/{id}           |      ✓      |                     |     ✓    |
+| `workorder:delete`        |          DELETE /work-orders/{id}         |      ✓      |                     |     ✓    |
+| `workorder:approve`  |  POST /work-orders/{id}/approve |      ✓      |          ✓          |          |
+| `workorder:reject`   |  POST /work-orders/{id}/reject  |      ✓      |          ✓          |          |
+| `workorder:assign`   |  POST /work-orders/{id}/assign  |      ✓      |          ✓          |          |
+| `workorder:complete` | POST /work-orders/{id}/complete |      ✓      |          ✓          |          |
 
 **权限实时生效的实现**：`UserMapper#selectPermCodesByUserId` 在 `JwtAuthenticationFilter` 中**每次请求**都重新联查 5 张 RBAC 表，权限集合不缓存、不写死在代码里。管理员调用 `PUT /api/roles/{id}/permissions` 后，该角色用户**刷新页面（或重新登录）即按新权限生效**，用 Postman 直接调接口同样立刻返回 403/200。
 
@@ -254,6 +254,7 @@ erDiagram
     work_order_log { BIGINT id PK; BIGINT order_id FK }
     token_blacklist { BIGINT id PK; VARCHAR jti UK }
 ```
+
 
 ### 6.2 每张表的用途说明（共 **10** 张，≥ 8）
 
@@ -307,7 +308,9 @@ erDiagram
 
 ## 9. 本地运行步骤（教师按此 15 分钟内可跑起来）
 
-**环境要求**：JDK 17、Maven 3.9+、Node.js 18+、MySQL 5.5+/8.x、Git。
+**环境要求**：JDK 17、Maven 3.9+（或 IntelliJ IDEA 自带 Maven）、Node.js 18+、MySQL 5.5+/8.x、Git。
+
+### 9.1 标准步骤（已把 java / mvn / mysql / node 加入 PATH）
 
 ```bash
 # 0) 克隆仓库（仓库需对教师/助教开放访问权限）
@@ -334,6 +337,33 @@ npm install
 npm run dev
 # 打开 http://localhost:5173
 ```
+
+### 9.2 现场演示机替代命令（Windows，JDK / Maven / MySQL 未加入 PATH）
+
+本机实测环境：Zulu JDK 17.0.21.1（`C:\Program Files\Zulu\zulu-17`）、IntelliJ IDEA 2025.1.3 内置 Maven 3.9.9、MySQL 8.0.46（服务 `MySQL80` 已启动，root 密码 `123456`，与 `application.yml` 默认值一致）、Node.js 22。在 **Git Bash** 中于项目根目录执行：
+
+```bash
+export JAVA_HOME="C:/Program Files/Zulu/zulu-17"
+export PATH="$JAVA_HOME/bin:$PATH"
+MYSQL="C:/Program Files/MySQL/MySQL Server 8.0/bin/mysql.exe"
+MVN="C:/Program Files/JetBrains/IntelliJ IDEA 2025.1.3/plugins/maven/lib/maven3/bin/mvn.cmd"
+
+# 1) 一键建库 + 种子数据（必须用 < 重定向整体执行，不要把 SQL 粘贴进 mysql> 客户端）
+"$MYSQL" -uroot -p < db/schema.sql
+"$MYSQL" -uroot -p < db/data.sql
+
+# 2) 启动后端（MySQL 密码非 123456 时，先 export DB_PASSWORD=实际密码）
+cd backend
+"$MVN" spring-boot:run
+# 看到 Started IiotWorkOrderApplication 即成功
+
+# 3) 另开一个终端启动前端
+cd frontend
+npm install && npm run dev
+```
+
+> 也可用 IDEA 图形界面：File → Open 选 `backend`，JDK 选 17，右键 `IiotWorkOrderApplication.java` → Run。
+> 端口占用、密码不一致等排错对照表见「本地运行流程说明.docx」第八步。
 
 验证：浏览器访问 <http://localhost:5173> 用演示账号登录；或访问 Swagger UI。后端所有接口前缀为 `/api`（如 `/api/auth/login`），前端 Vite 已配置 `/api` 代理到 `http://localhost:8080`。
 
