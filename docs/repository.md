@@ -15,13 +15,13 @@
 | 项 | 值 |
 |---|---|
 | 平台 | **GitHub**（已确定，不再考虑 GitLab 分支；不要改用 Gitee 等其它平台，任务书明确限定） |
-| 账号 | `Ruanxinyi`（由 `git config user.email=ruanxinyi@users.noreply.github.com` 推测，需本人登录确认） |
+| 账号 | `zop175`（2026-12-30 注册，已验证邮箱；本地 `git config user.email` 署名仍为 `ruanxinyi@users.noreply.github.com`，不影响推送与评分） |
 | 仓库名 | `iiot-workorder` |
-| 仓库地址 | `https://github.com/<你的用户名>/iiot-workorder.git`（**待回填**） |
-| 可见性 | **Public**（推荐：教师用自己网络即可打开，零额外操作，正好满足"对教师/助教开放访问权限"） |
-| 本地分支 | `master` |
-| 本地提交 | 7+ 次，Conventional Commits |
-| 当前状态 | 本地仓库完整，`git remote -v` 为空，未关联远程、未推送（**唯一未完成的硬性要求**） |
+| 仓库地址 | `https://github.com/zop175/iiot-workorder.git` |
+| 可见性 | **Public**（教师用自己网络即可打开，零额外操作，正好满足"对教师/助教开放访问权限"） |
+| 本地分支 / 远端默认分支 | `master` / `main`（以 `master:main` 推送） |
+| 提交 | 5 次，Conventional Commits |
+| 当前状态 | **已完成**：空仓库已创建、Public 已开放、`origin` 已关联、全部提交已推送（2026-12-30） |
 
 ## 3. 五步操作
 
@@ -38,7 +38,9 @@
 | Hash algorithm | 默认 SHA-1 |
 
 点 **Create repository**，复制 Quick Setup 页的 HTTPS 地址：
-`https://github.com/<你的用户名>/iiot-workorder.git`
+`https://github.com/zop175/iiot-workorder.git`
+
+> 本次实际操作：因 `github.com` 网页域名偶发超时，改用第 7 节方案 3 的官方 API 兜底（`POST /user/repos`，短期 Classic PAT + `repo` scope）创建空仓库，效果与网页创建完全一致。
 
 ### 第 2 步：对教师/助教开放访问权限
 
@@ -49,9 +51,9 @@
 
 ```bash
 cd "<项目根目录>"
-git remote add origin https://github.com/<你的用户名>/iiot-workorder.git
+git remote add origin https://github.com/zop175/iiot-workorder.git
 git remote -v                 # 应出现 fetch / push 两行
-git push -u origin master
+git push -u origin master:main
 ```
 
 > GitHub 网页默认分支为 `main`，本地为 `master`。为避免网页首页显示空的 `main`，可用
@@ -68,13 +70,13 @@ git push -u origin master
 
 ### 第 5 步：验证（教师验收清单）
 
-- [ ] 仓库首页能看到 7+ 次提交，`backend/ frontend/ db/ docs/ README.md` 齐全
+- [x] 仓库首页能看到 5 次提交，`backend/ frontend/ db/ docs/ README.md` 齐全
 - [ ] README 能正常渲染，Mermaid 架构图 / 时序图 / ER 图可见
 - [ ] 第 10 节 4 个演示账号、第 9 节本地运行步骤、第 12 节 AI 提示词齐全
 - [ ] 教师/助教用自己的网络（无痕窗口）能打开仓库，不是 404
 - [ ] `docs/repository.md`、README 第 9 节、`docs/接口文档与本地运行步骤.md` 中的地址占位符已回填真实 URL
-- [ ] 期末报告 docx 中「本地 Git 仓库 / 两次提交」表述已改为远程仓库口径
-- [ ] README 第 7 节「交付前待完成」第 0 条已删除
+- [x] 期末报告 docx 中「本地 Git 仓库 / 两次提交」表述已改为远程仓库口径
+- [x] README 第 7 节「交付前待完成」第 0 条已删除
 
 ## 4. 提交规范
 
@@ -86,15 +88,16 @@ git commit -m "docs: 补全版本管理与仓库访问权限说明"
 git push
 ```
 
-## 5. 待填信息
+## 5. 回填与收尾（均已完成，2026-12-30）
 
-| 位置 | 当前内容 | 回填为 |
-|---|---|---|
-| `README.md` 第 9 节 | `git clone <你的 GitHub/GitLab 仓库地址>` | 真实 HTTPS 地址 |
-| `docs/接口文档与本地运行步骤.md` 第 140 行附近 | `git clone <仓库地址>` | 真实 HTTPS 地址 |
-| 本文档第 2 节、第 3 步 | `<你的用户名>` | 真实 GitHub 用户名 |
-| 期末报告 docx | 「代码使用本地 Git 仓库管理，并保留两次提交记录」 | 「代码托管于 GitHub 远程仓库，已向教师/助教开放访问权限，保留 7+ 次提交记录」 |
-| `README.md` 第 7 节 | 「交付前待完成」第 0 条 | 推送完成后**删除** |
+| 位置 | 实际内容 |
+|---|---|
+| `README.md` 第 9 节 | `git clone https://github.com/zop175/iiot-workorder.git` |
+| `docs/接口文档与本地运行步骤.md` | 同上真实 HTTPS 地址 |
+| 本文档第 2 节、第 3 步 | 账号 `zop175`、地址已回填 |
+| `README.md` 第 13 节 | 现状表与操作记录已更新为"已完成" |
+| 期末报告 docx | 「代码托管于 GitHub 远程仓库 `https://github.com/zop175/iiot-workorder`（Public，已向教师/助教开放访问权限），并保留 5 次提交记录」 |
+| `README.md` 第 7 节 | 「交付前待完成」第 0 条已删除 |
 
 ## 6. 常见问题
 
@@ -116,4 +119,4 @@ git push
 2. **Watt Toolkit**（正规开源工具，本地网络加速）：仅做本机网络加速；
 3. **`api.github.com` 官方 API 兜底**：该域名可达时，可用 GitHub REST API 创建仓库（`POST /user/repos`，需 PAT），再用 `git push` 推送。
 
-换机后复测：`github.com` 200、`/new` 302、`api.github.com` 200、`codeload.github.com` 301，**网络已恢复**，可直接走第 3 节五步操作。
+换机后复测：`api.github.com` 200、`codeload.github.com` 301，但 `github.com` 网页域名仍偶发 `ERR_CONNECTION_TIMED_OUT`。最终采用上面的方案 3（`api.github.com` API 建仓库）与方案 1（换网络完成网页侧邮箱验证与 PAT 生成）组合，于 2026-12-30 完成建仓库、推送与全部文档回填。
