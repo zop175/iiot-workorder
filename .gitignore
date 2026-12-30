@@ -18,3 +18,8 @@ backend/src/main/resources/application-local.yml
 
 # WorkBuddy 工作区数据
 .workbuddy/
+
+# 生成物与根目录冗余副本（正式脚本在 db/ 下）
+output/
+/schema.sql
+/data.sql

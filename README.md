@@ -65,8 +65,10 @@ com.wzut.iiot
 | 构建       | Maven                                                         | 3.9.9         |
 | 前端       | Vue 3 + vue-router 4                                          | 3.5.x / 4.x   |
 | 前端构建     | Vite + @vitejs/plugin-vue                                     | 5.4.x / 5.x   |
-| 版本管理     | Git（GitHub / GitLab 仓库，对教师/助教开放）                              | —             |
+| 版本管理     | **GitHub**（任务书必选项）；本地 Git 管理全部代码                              | —             |
 | 缓存 Redis | 未使用（任务书为可选项）；Token 黑名单改用 `token_blacklist` 表持久化，效果等价且免装 Redis | —             |
+
+> 任务书要求「必须使用 GitHub 或 GitLab，仓库需对教师/助教开放访问权限」，且「期末以现场演示和**代码仓库（含 README）**两部分评分」。平台已确定为 **GitHub**，仓库创建、权限开放、remote 关联与推送的完整操作见 [docs/repository.md](docs/repository.md)；当前进度如实列于第 7 节与第 13 节。
 
 ---
 
@@ -286,6 +288,10 @@ erDiagram
 
 **通用能力**：服务端分页（MyBatis-Plus 分页插件）+ 至少 1 个条件搜索/筛选（工单 4 个、设备 3 个、用户 2 个）；`@Valid` + Bean Validation 参数校验；统一 `{code,message,data}` 返回与全局异常处理；RESTful 风格接口；DTO/VO 分层。
 
+**交付前待完成（如实列出）**：
+
+0. **版本管理（任务书必选项）**：任务书要求「必须使用 GitHub 或 GitLab，仓库需对教师/助教开放访问权限」。代码已用本地 Git 管理并提交，远程仓库创建、权限开放与推送正在进行中；完成后删除本条，详见 [docs/repository.md](docs/repository.md) 与第 13 节。
+
 **未完成 / 已知问题（如实列出）**：
 
 1. 前端仅用于演示，未做路由守卫级别的细粒度权限控制、未做表单错误逐字段提示（后端已强制校验，不影响评分项）。
@@ -314,6 +320,7 @@ erDiagram
 
 ```bash
 # 0) 克隆仓库（仓库需对教师/助教开放访问权限）
+#    地址占位符：推送完成后回填真实 HTTPS 地址，见 docs/repository.md
 git clone <你的 GitHub/GitLab 仓库地址>
 cd iiot-workorder
 
@@ -401,11 +408,52 @@ npm install && npm run dev
 
 ---
 
+## 13. 版本管理与仓库访问权限
+
+> 完整操作手册（含界面路径、PAT、排错、网络受限替代路径）：[docs/repository.md](docs/repository.md)
+
+### 13.1 任务书要求
+
+「版本管理 **必须使用 GitHub 或 GitLab**，仓库需对教师/助教开放访问权限」；「用 GitHub 或 GitLab 管理全部代码」；「期末以现场演示和**代码仓库（含 README）**两部分评分」。因此仅本地 Git 不算完成。
+
+### 13.2 现状（如实列出）
+
+| 项 | 值 |
+|---|---|
+| 平台 | **GitHub**（已确定，不改用 Gitee 等其它平台） |
+| 仓库名 / 地址 | `iiot-workorder` / `https://github.com/<你的用户名>/iiot-workorder.git`（**待回填**） |
+| 可见性 | Public（教师用自己网络即可打开，满足开放访问权限） |
+| 本地分支 / 提交 | `master`，7+ 次提交，Conventional Commits |
+| 当前缺口 | `git remote -v` 为空，未关联远程、未推送；第 7 节第 0 条即此项 |
+
+### 13.3 五步操作
+
+1. **建仓库**：<https://github.com/new>，名 `iiot-workorder`，选 Public，**Add a README / .gitignore / License 三项全不勾**（本地已有，勾了会冲突）；复制 Quick Setup 的 HTTPS 地址。
+2. **开放权限**：Public 天然满足；若 Private 则 Settings → Collaborators → Add people，角色 Read，对方须接受邀请。
+3. **关联并推送**（Git Bash）：
+   ```bash
+   git remote add origin https://github.com/<你的用户名>/iiot-workorder.git
+   git remote -v
+   git push -u origin master
+   ```
+   GitHub 默认分支为 `main`、本地为 `master`，可用 `git push -u origin master:main` 或推送后在 Settings → Branches 改默认分支。
+4. **凭据**：GitHub 不接受账号密码；Git Credential Manager 弹窗登录，或用 **Fine-grained PAT**（Contents: Read and Write，Only select repositories 勾本仓库），密码栏填 token。
+5. **验证**：仓库首页可见 7+ 次提交、`backend/ frontend/ db/ docs/ README.md` 齐全、Mermaid 图正常渲染、教师无痕窗口可打开；并回填第 9 节与 `docs/repository.md` 的地址占位符、更新期末报告 docx 表述、删除第 7 节第 0 条。
+
+### 13.4 提交规范与教师验收
+
+沿用 `feat:` / `fix:` / `docs:` Conventional Commits。教师验收清单、常见问题（fetch first / Authentication failed / 404）与网络受限时的三条正规替代路径（换网络、Watt Toolkit、`api.github.com` API 兜底）见 [docs/repository.md](docs/repository.md) 第 3–7 节。
+
+---
+
 ## 附：目录结构
 
 ```
 iiot-workorder/
-├── README.md                 本文件（评分依据）
+├── README.md                 本文件（评分依据，13 节 + 附录）
+├── .gitignore / .gitattributes   忽略规则 / 统一 LF 入库
+├── 工业互联网应用系统后端技术期末报告_阮馨怡.docx   期末报告
+├── 本地运行流程说明.docx          本地运行流程与排错
 ├── db/
 │   ├── schema.sql            一键建库（10 张表）
 │   └── data.sql              种子数据（28 权限 / 3 角色 / 4 演示账号 / 设备 / 工单 / 日志）
@@ -415,7 +463,9 @@ iiot-workorder/
 │   ├── er.md                 ER 图与表结构说明
 │   ├── rbac.md               RBAC 矩阵与权限校验实现位置
 │   ├── prompts.md            AI 使用说明与核心提示词
-│   └── demo.md               现场演示脚本 / 得分点验证 curl
+│   ├── demo.md               现场演示脚本 / 得分点验证 curl
+│   ├── repository.md         版本管理与仓库访问权限（任务书必选项）
+│   └── 接口文档与本地运行步骤.md  完整接口清单 + 本地运行步骤 / 排错
 ├── backend/
 │   ├── pom.xml
 │   └── src/main/
